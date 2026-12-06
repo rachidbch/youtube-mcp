@@ -52,8 +52,10 @@ download URLs, and account-scoped data (playlists, home feed, notifications).
   sessionId check; our onsessioninitialized fix must survive every merge
   (see HISTORY 2026-07-05). Check upstream changes to src/index.ts twice.
 - Deployment: Incus container `youtube-mcp` on cloudai, /opt/youtube-mcp
-  is NOT a git clone; deploy is owner-gated (cloudify pkg review pending).
-  Prod still lacks the trust-proxy fix until then (Funnel 500s).
+  is NOT a git clone; deploy is owner-gated. cloudify pkg 2.0.0 (server-owned
+  token parity) landed; twin validation on instance `youtube` blocked on
+  controller init (see HISTORY 2026-12-06). Prod still on the pre-merge
+  build: Funnel 500s live until first deploy.
 - scratchpad/: throwaway specs; not shipped.
 
 ## Gates

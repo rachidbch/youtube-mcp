@@ -1,5 +1,13 @@
 # youtube-mcp — project timeline (rachidbch fork)
 
+## 2026-12-06 - Twin-dispatch attempt blocked at controller init
+
+- cloudify on cloudai was never initialized (zero credentials; `cloudify
+  hosts` dies with a raw find error). 2 UX gaps reported to owner
+  (fresh-machine error message; interactive-only setup lane).
+- Twin validation of pkg 2.0.0 (instance `youtube`) awaits the owner's
+  init choice; prod untouched.
+
 ## 2026-10-14 - Server-owned endpoint token + single auth tool
 
 - API_TOKEN env ignored; token generated, file-stored (mode 600, YT_TOKEN_FILE),
