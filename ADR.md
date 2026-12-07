@@ -103,3 +103,13 @@ confirm=true; 401 bodies hint that a roll may have happened.
 
 Consequences: anonymous = 11 tools, client-configured = 13. cloudify pkg
 must surface the token line/file post-install (parked).
+
+## ADR-007: Plan-driven development with runnable acceptance checks
+
+Status: accepted (2026-12-07); criteria in PLAN.md approved by the owner (2026-12-07)
+
+Context: work was tracked by handoffs and memory; "finished" was ambiguous (code pushed vs proven on a host). The owner wants a one-command goal loop with clear verifiables, and AGENTS.md kept structural (loaded every session), not task-specific.
+
+Decision: the task plan lives in PLAN.md: the goal, the goal command, and numbered criteria (AC-nn), each an observable outcome, Kind auto or gated. Each check is one file, test/acceptance/AC-nn.mjs. `npm run accept` (scripts/accept.mjs) runs the checks and prints AUTO OPEN, AUTO DONE or ALL DONE (PASS or OPEN for a single criterion). AGENTS.md holds the loop and the standing rules only, and points at PLAN.md. The goal loop runs until no auto criterion is red. Gated criteria (prod, real Google account) need the owner's go. Criterion statements are owner decisions; checks are agent work.
+
+Consequences: a criterion without a written check counts red (UNWRITTEN), so red-first is enforced. The plan, not handoffs, is the source of truth for what is done. PLAN.md is task-specific: replace or remove it with the task, and AGENTS.md stays valid because it never names a task.

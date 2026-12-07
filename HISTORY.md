@@ -1,5 +1,16 @@
 # youtube-mcp — project timeline (rachidbch fork)
 
+## 2026-12-07 - Plan-driven workflow adopted (ADR-007)
+
+- PLAN.md (goal + 8 criteria, approved by the owner the same day), one
+  check per criterion in test/acceptance/, `npm run accept` runner.
+  AGENTS.md stays structural: loop and standing rules only.
+- Baseline: AC-01..03 green; upstream-merge (AC-04) red; token-roll (AC-05)
+  unwritten; prod/Google criteria (AC-10..12) gated.
+- Owner decisions 2026-12-07: no Stop hook (too invasive; the loop text
+  carries the command). Work lands on a `codex/` branch with a draft PR,
+  never pushed straight to `main`.
+
 ## 2026-12-06 - Twin-dispatch attempt blocked at controller init
 
 - cloudify on cloudai was never initialized (zero credentials; `cloudify

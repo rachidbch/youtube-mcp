@@ -25,6 +25,7 @@
     "check:install": "node scripts/check-install.mjs",
     "check:release": "node scripts/check-release.mjs && node scripts/check-workflows.mjs",
     "check": "npm test && npm run check:release && npm run check:package && npm run check:install",
+    "accept": "node scripts/accept.mjs",
     "prepack": "npm run build"
   },
   "engines": {
