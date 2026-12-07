@@ -10,6 +10,9 @@
 - Owner decisions 2026-12-07: no Stop hook (too invasive; the loop text
   carries the command). Work lands on a `codex/` branch with a draft PR,
   never pushed straight to `main`.
+- Token-roll criterion (AC-05) green: check drives `auth` roll over HTTP
+  (refused without confirm, old token 401, new token 200); proven red on a
+  copy with the roll disabled.
 
 ## 2026-12-06 - Twin-dispatch attempt blocked at controller init
 
