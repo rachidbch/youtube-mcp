@@ -120,7 +120,11 @@ try {
   const tools = await client.listTools();
   const names = tools.tools.map((tool) => tool.name).sort();
   const expected = [
+    "auth",
+    "get_my_feed",
+    "get_my_notifications",
     "get_playlist_videos",
+    "get_server_info",
     "get_transcript_languages",
     "get_video_comments",
     "get_video_download_url",
@@ -128,9 +132,6 @@ try {
     "get_video_transcript",
     "list_channel_playlists",
     "search_youtube",
-    "auth",
-    "get_my_feed",
-    "get_my_notifications",
   ].sort();
 
   if (JSON.stringify(names) !== JSON.stringify(expected)) {

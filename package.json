@@ -1,6 +1,6 @@
 {
   "name": "@granitebps/youtube-mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -25,6 +25,7 @@
     "check:install": "node scripts/check-install.mjs",
     "check:release": "node scripts/check-release.mjs && node scripts/check-workflows.mjs",
     "check": "npm test && npm run check:release && npm run check:package && npm run check:install",
+    "accept": "node scripts/accept.mjs",
     "prepack": "npm run build"
   },
   "engines": {

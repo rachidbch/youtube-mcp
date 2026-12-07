@@ -25,23 +25,46 @@ download URLs, and account-scoped data (playlists, home feed, notifications).
   (response carries the new one).
 - Install shapes: anonymous (no YT_GOOGLE_* env) vs client-configured
   (YT_GOOGLE_CLIENT_ID/SECRET set; token optional, runtime-rolled).
+- Data API key path: upstream's optional official route for video info,
+  comments and search (`YT_PROVIDER=api` + `YOUTUBE_API_KEY`). Off by
+  default; the free path always works without it.
 
 ## Agent loop
 
-1. Change code in src/, keep house conventions: one file per tool in
-   src/tools/, fetchers in src/utils/, errors via YouTubeError taxonomy,
-   runWithDeadline + extra.signal on every network path.
-2. `npm run build` then `npm test` (offline, ~112 tests) - both must be green.
-3. Live-verify new behavior locally: spawn `node dist/index.js` (stdio or
-   --http) and speak MCP; never deploy to test.
-4. Update HISTORY.md (event lines) and ADR.md when a decision concludes.
-5. Commit plain messages, no agent co-author; push origin main; CI+Release
-   workflows must go green (gh run list).
+The plan is the truth, not memory (ADR-007).
+
+1. `npm run accept`. Take the first red auto criterion in PLAN.md (FAIL or UNWRITTEN).
+2. Red first: if UNWRITTEN, write its check (test/acceptance/AC-nn.mjs) and
+   watch it fail for the right reason.
+3. Smallest change in src/ to turn it green; house conventions: one file per
+   tool in src/tools/, fetchers in src/utils/, errors via YouTubeError
+   taxonomy, runWithDeadline + extra.signal on every network path.
+4. `npm run accept -- AC-nn`, then full `npm run accept`: no regression.
+5. HISTORY.md one-liner per criterion turned green; ADR.md when a decision
+   concludes.
+6. Commit on a `codex/` branch and open a draft PR; never push `main`
+   directly. CI and Release workflows must go green (`gh run list`).
+7. Repeat. When no auto criterion is red, stop with Goal/Done/Next/Needs you.
+
+A commit is done only when `npm run accept` is green on every auto criterion.
+Commit plain messages, no agent co-author. CI and Release workflows must go
+green (`gh run list`).
+
+## Standing rules
+
+- The plan is the owner's: never edit a criterion's statement or Kind in
+  PLAN.md without approval. Writing or fixing its check is the agent's, and
+  a check must test the outcome, never be weakened to pass.
+- Never run `--gated`, deploy, force-push or touch prod without the owner's go.
+- A criterion still red after 3 attempts: stop and report the observation,
+  two candidate causes, what distinguishes them, and what you need.
+- This file is structure only: identity, vocabulary, loop, map. Task goals
+  and criteria live in PLAN.md, never here.
 
 ## Territory map
 
 - src/index.ts: tool registration; install shape decides tool count
-  (anonymous 11, client-configured 13). Do not break the count tests
+  (anonymous 12, client-configured 14). Do not break the count tests
   (test/stdio.test.mjs, scripts/check-install.mjs expected lists).
 - src/utils/youtube-api.ts: anonymous fetchers + caches. google-account.ts:
   Data API + auth state machine. youtube-feed.ts: InnerTube session,
@@ -57,9 +80,14 @@ download URLs, and account-scoped data (playlists, home feed, notifications).
   controller init (see HISTORY 2026-12-06). Prod still on the pre-merge
   build: Funnel 500s live until first deploy.
 - scratchpad/: throwaway specs; not shipped.
+- PLAN.md: the current plan (goal + acceptance criteria, one `## AC-nn`
+  section each). test/acceptance/AC-nn.mjs: one check per criterion.
+  scripts/accept.mjs: the runner (`npm run accept [-- AC-nn] [-- --gated]`).
 
 ## Gates
 
 - HISTORY.md: timeline, one-liners per event.
 - ADR.md: concluded decisions only; never edit past ADRs.
+- PLAN.md: owner-approved criteria; `npm run accept` green on every auto
+  criterion before any commit is called done.
 - CHANGELOG.md is upstream's release artifact: never edit.

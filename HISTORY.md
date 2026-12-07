@@ -1,5 +1,36 @@
 # youtube-mcp — project timeline (rachidbch fork)
 
+## 2026-12-07 - Upstream 1.1.1 merged; all automatic criteria green (ADR-008)
+
+- Merged upstream/main ba4dbf7 (3 commits): optional Data API provider,
+  `get_server_info`, version 1.1.1. Nine files conflicted, resolved by hand.
+- Kept from the fork: session fix (`onsessioninitialized`), playlist and
+  channel features, language ranking, single `auth` tool, no `url` on video
+  info (owner: do as upstream).
+- Result: anonymous 12 tools, client-configured 14; offline suite 124/124;
+  `npm run accept` prints AUTO DONE (PASS 5, FAIL 0, GATED 3).
+- Open defect, not in the plan: about 25 sign-in messages and the
+  `nextAction` field still name four removed tools (`get_auth_status`,
+  `start_auth`, `complete_auth`, `reset_auth`). An agent that obeys them
+  asks for a tool that does not exist. Needs an owner decision.
+- `.gitignore` now covers the server's default token file
+  (`.youtube-mcp-token`) and its temp writes. A local test run left one in
+  the repo root with no ignore rule; it was never committed and was trashed.
+
+## 2026-12-07 - Plan-driven workflow adopted (ADR-007)
+
+- PLAN.md (goal + 8 criteria, approved by the owner the same day), one
+  check per criterion in test/acceptance/, `npm run accept` runner.
+  AGENTS.md stays structural: loop and standing rules only.
+- Baseline: AC-01..03 green; upstream-merge (AC-04) red; token-roll (AC-05)
+  unwritten; prod/Google criteria (AC-10..12) gated.
+- Owner decisions 2026-12-07: no Stop hook (too invasive; the loop text
+  carries the command). Work lands on a `codex/` branch with a draft PR,
+  never pushed straight to `main`.
+- Token-roll criterion (AC-05) green: check drives `auth` roll over HTTP
+  (refused without confirm, old token 401, new token 200); proven red on a
+  copy with the roll disabled.
+
 ## 2026-12-06 - Twin-dispatch attempt blocked at controller init
 
 - cloudify on cloudai was never initialized (zero credentials; `cloudify
