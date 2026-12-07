@@ -48,6 +48,10 @@ Kind: auto
 Kind: auto
 After `auth` with action `roll` and `confirm`, the old token gets 401 and the new one gets 200.
 
+## AC-06 An empty search page is never cached
+Kind: auto
+When YouTube answers a search with no usable result, the next identical search asks YouTube again instead of serving the empty page again.
+
 ## AC-10 Prod runs the new build
 Kind: gated
 Against the prod public address, AC-02 and AC-03 pass.

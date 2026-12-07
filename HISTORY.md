@@ -1,5 +1,39 @@
 # youtube-mcp — project timeline (rachidbch fork)
 
+## 2026-12-08 - Empty search pages are no longer cached (ADR-009)
+
+- Criterion "an empty search page is never cached" (AC-06) green. Its check
+  reproduces the prod incident offline and was red before the fix.
+- Owner also approved correcting the harness deployment entry: prod is
+  instance `local:youtube-mcp` on this machine, not cloudai.
+
+## 2026-12-07 - Deployed 1.1.1 to prod; verified end to end on the public address
+
+- Prod is instance `local:youtube-mcp` (this machine, systemd unit
+  `youtube-mcp`, port 8443, published by Tailscale Funnel). It is NOT on
+  cloudai: the earlier note was wrong.
+- Was: 1.0.0 from 2026-07-05, 5 tools, token in plain text in the unit file,
+  no proxy fix. Now: 1.1.1 (merge commit 2c64302), 12 tools, server-owned
+  token in `/var/lib/youtube-mcp/token`.
+- PR #1 merged into `main` first, so prod runs exactly the tested tree.
+- Proven on the public address: no token 401, wrong token 401, good token
+  plus `X-Forwarded-For` 200 (the old 500), 12 tools, and real data through
+  channel -> playlists -> playlist videos, video info, transcript (61
+  segments), comments, search, download URL. Gated prod criterion (AC-10)
+  PASS via `npm run accept -- --gated` run inside the instance.
+- The proxy 500 was real but rare: 9 occurrences ever (3 per service start
+  on 2026-09-30, 10-13, 11-18), none from steady traffic.
+- Finding, open: the first search after one start returned rows with every
+  field empty, and the 15-minute search cache kept serving them. A restart
+  cleared it and it did not recur in later starts. Likely a poor first
+  YouTube session handshake that the library falls back from silently; not
+  proven. An empty page should never be cached.
+- Rollback kept: instance snapshot `pre-deploy-20261207`, plus
+  `/root/backup-pre-deploy-20261207` inside the instance.
+- Security note: the old token was printed into a session transcript when
+  the unit file was read. It is retired: the new build ignores it and
+  generates its own.
+
 ## 2026-12-07 - Upstream 1.1.1 merged; all automatic criteria green (ADR-008)
 
 - Merged upstream/main ba4dbf7 (3 commits): optional Data API provider,
