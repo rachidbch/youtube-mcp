@@ -463,7 +463,9 @@ export function searchVideos(
     }
 
     const page: SearchPage = { results, warnings };
-    searchCache.set(cacheKey, page, CACHE_TTL.search);
+    // An empty page can come from a weak YouTube session rather than from a real
+    // "no results": never cache it, so the next search gets a fresh answer.
+    if (results.length > 0) searchCache.set(cacheKey, page, CACHE_TTL.search);
     return page;
   });
 }

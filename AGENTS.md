@@ -74,11 +74,13 @@ green (`gh run list`).
 - Upstream merge: upstream/main still ships the broken post-connect
   sessionId check; our onsessioninitialized fix must survive every merge
   (see HISTORY 2026-07-05). Check upstream changes to src/index.ts twice.
-- Deployment: Incus container `youtube-mcp` on cloudai, /opt/youtube-mcp
-  is NOT a git clone; deploy is owner-gated. cloudify pkg 2.0.0 (server-owned
-  token parity) landed; twin validation on instance `youtube` blocked on
-  controller init (see HISTORY 2026-12-06). Prod still on the pre-merge
-  build: Funnel 500s live until first deploy.
+- Deployment: instance `local:youtube-mcp` on this machine (ivps; NOT
+  cloudai). systemd unit `youtube-mcp`, port 8443, published by Tailscale
+  Funnel at https://youtube-mcp.komodo-everest.ts.net. Code is a git clone
+  of `main` at /opt/youtube-mcp; the server-owned token and account state
+  live in /var/lib/youtube-mcp. Deploy is owner-gated and merges to `main`
+  first. Inspect with `ivps exec local:youtube-mcp -- <cmd>`; never run
+  `tailscale serve` or `funnel` inside it (exposure is managed by ivps).
 - scratchpad/: throwaway specs; not shipped.
 - PLAN.md: the current plan (goal + acceptance criteria, one `## AC-nn`
   section each). test/acceptance/AC-nn.mjs: one check per criterion.

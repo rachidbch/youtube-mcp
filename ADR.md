@@ -123,3 +123,13 @@ Context: upstream added an optional official YouTube Data API route (video info,
 Decision: merge all of upstream 1.1.1. The keyed route merges but stays off: it turns on only through configuration (`YT_PROVIDER=api` plus `YOUTUBE_API_KEY`), and the server refuses to start if the provider is `api` without a key. Without those two settings nothing changes for users. On conflict, the fork's session fix (`onsessioninitialized`) and its features win; where the fork and upstream differed only in shape (no `url` on video info), upstream wins.
 
 Consequences: anonymous installs list 12 tools, client-configured 14. The README documents the keyed route and its quota. Upstream still ships its broken post-connect session check, so every later merge must re-check `src/index.ts`.
+
+## ADR-009: Never cache an empty search page
+
+Status: accepted (2026-12-08); approved by the owner
+
+Context: search results are cached for 15 minutes per exact set of arguments. On the first prod start after a deploy, one search returned rows whose fields were all empty, and the cache then served those blank rows to every identical search for the full 15 minutes. The cause of the empty rows is not proven; the likely one is a weak first YouTube session that the library falls back to silently.
+
+Decision: a search page is stored in the cache only when it holds at least one result. An empty page is still returned to the caller, but the next identical search asks YouTube again.
+
+Consequences: a real "no results" answer costs one YouTube request per call instead of being cached, which is acceptable because such answers are rare. The check for this is the criterion "an empty search page is never cached" (AC-06). The two deliberate empty pages for a channel without playlists are unaffected: they are a true answer, not a failure.

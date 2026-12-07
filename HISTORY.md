@@ -1,5 +1,12 @@
 # youtube-mcp — project timeline (rachidbch fork)
 
+## 2026-12-08 - Empty search pages are no longer cached (ADR-009)
+
+- Criterion "an empty search page is never cached" (AC-06) green. Its check
+  reproduces the prod incident offline and was red before the fix.
+- Owner also approved correcting the harness deployment entry: prod is
+  instance `local:youtube-mcp` on this machine, not cloudai.
+
 ## 2026-12-07 - Deployed 1.1.1 to prod; verified end to end on the public address
 
 - Prod is instance `local:youtube-mcp` (this machine, systemd unit
