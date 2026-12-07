@@ -5,3 +5,5 @@ dist/
 *.d.ts
 *.tgz
 .DS_Store
+.youtube-mcp-token
+*.tmp

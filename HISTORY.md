@@ -13,6 +13,9 @@
   `nextAction` field still name four removed tools (`get_auth_status`,
   `start_auth`, `complete_auth`, `reset_auth`). An agent that obeys them
   asks for a tool that does not exist. Needs an owner decision.
+- `.gitignore` now covers the server's default token file
+  (`.youtube-mcp-token`) and its temp writes. A local test run left one in
+  the repo root with no ignore rule; it was never committed and was trashed.
 
 ## 2026-12-07 - Plan-driven workflow adopted (ADR-007)
 
