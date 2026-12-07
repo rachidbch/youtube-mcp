@@ -1,5 +1,19 @@
 # youtube-mcp — project timeline (rachidbch fork)
 
+## 2026-12-07 - Upstream 1.1.1 merged; all automatic criteria green (ADR-008)
+
+- Merged upstream/main ba4dbf7 (3 commits): optional Data API provider,
+  `get_server_info`, version 1.1.1. Nine files conflicted, resolved by hand.
+- Kept from the fork: session fix (`onsessioninitialized`), playlist and
+  channel features, language ranking, single `auth` tool, no `url` on video
+  info (owner: do as upstream).
+- Result: anonymous 12 tools, client-configured 14; offline suite 124/124;
+  `npm run accept` prints AUTO DONE (PASS 5, FAIL 0, GATED 3).
+- Open defect, not in the plan: about 25 sign-in messages and the
+  `nextAction` field still name four removed tools (`get_auth_status`,
+  `start_auth`, `complete_auth`, `reset_auth`). An agent that obeys them
+  asks for a tool that does not exist. Needs an owner decision.
+
 ## 2026-12-07 - Plan-driven workflow adopted (ADR-007)
 
 - PLAN.md (goal + 8 criteria, approved by the owner the same day), one

@@ -113,3 +113,13 @@ Context: work was tracked by handoffs and memory; "finished" was ambiguous (code
 Decision: the task plan lives in PLAN.md: the goal, the goal command, and numbered criteria (AC-nn), each an observable outcome, Kind auto or gated. Each check is one file, test/acceptance/AC-nn.mjs. `npm run accept` (scripts/accept.mjs) runs the checks and prints AUTO OPEN, AUTO DONE or ALL DONE (PASS or OPEN for a single criterion). AGENTS.md holds the loop and the standing rules only, and points at PLAN.md. The goal loop runs until no auto criterion is red. Gated criteria (prod, real Google account) need the owner's go. Criterion statements are owner decisions; checks are agent work.
 
 Consequences: a criterion without a written check counts red (UNWRITTEN), so red-first is enforced. The plan, not handoffs, is the source of truth for what is done. PLAN.md is task-specific: replace or remove it with the task, and AGENTS.md stays valid because it never names a task.
+
+## ADR-008: Merge upstream 1.1.1; free route stays the default
+
+Status: accepted (2026-12-07); direction set by the owner (merge upstream by default unless it forces paid-only routes)
+
+Context: upstream added an optional official YouTube Data API route (video info, comments, search) that needs an API key and has a daily quota, plus a `get_server_info` tool. The fork's rule is to ride free as long as possible.
+
+Decision: merge all of upstream 1.1.1. The keyed route merges but stays off: it turns on only through configuration (`YT_PROVIDER=api` plus `YOUTUBE_API_KEY`), and the server refuses to start if the provider is `api` without a key. Without those two settings nothing changes for users. On conflict, the fork's session fix (`onsessioninitialized`) and its features win; where the fork and upstream differed only in shape (no `url` on video info), upstream wins.
+
+Consequences: anonymous installs list 12 tools, client-configured 14. The README documents the keyed route and its quota. Upstream still ships its broken post-connect session check, so every later merge must re-check `src/index.ts`.
